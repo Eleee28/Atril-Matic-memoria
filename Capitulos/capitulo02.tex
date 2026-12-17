@@ -15,6 +15,9 @@ AtrilMatic is built on three pieces:
 	\item WebAssembly, which lets the pitch detection, written in Rust, run in the browser at near-native speed~\cite{haas2017bringing}
 \end{itemize}
 
+PDF scores are converted to MusicXML with Audiforge~\cite{audiforge}, an open source 
+service based on the Audiveris optical music recognition engine~\cite{audiveris}.
+
 Section~\ref{sec:why-webassembly} explains the choice of WebAssembly, and 
 Section~\ref{sec:key-algorithms} describes the signal processing algorithms.
 
