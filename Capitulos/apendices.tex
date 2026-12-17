@@ -44,9 +44,20 @@ The result is passed to \texttt{load\_score()}, which renders it and sends the n
 
 \section{Loading the score into the backend}
 
+\texttt{initNotes()} sets the sample rate and the FFT size, builds the array of notes and sends it to 
+the \texttt{/api/notes} endpoint. The backend validates the notes in \texttt{tracking.js}. Then 
+\texttt{fftService.initialize()} creates the \texttt{AudioProcessor} and passes the notes to it with
+\texttt{add\_track\_json()}. The library parses the JSON into its own types.
+
+\todo[inline]{maybe add more details about the structs and data types used}
+
 \section{From microphone input to cursor position}
 
-\todo[inline]{write appendix}
+The frontend captures the microphone with an \texttt{AudioWorklet}. It sends blocks of 2048 samples 
+to the \texttt{/api/listened-audio} endpoint, which is about one block every 43\,ms at 48\,kHz. 
+\texttt{tracking.js} validates the samples, and \texttt{cursor\_location\_from\_mic\_input()} returns
+the position in the score as an \texttt{Option<u32>}. The backend answers with that position as a 
+timestamp in milliseconds. Finally, \texttt{followTimestampMs()} moves the cursor in the frontend.
 
 \capituloapendice{Evaluation questionnaire}{ap:cuestionario}
 
