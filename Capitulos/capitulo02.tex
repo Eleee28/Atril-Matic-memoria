@@ -8,13 +8,11 @@ scores and compares them with our proposal.
 
 \section{Technological foundations}
 
-\todo[inline]{Add references to each technology}
-
 AtrilMatic is built on three pieces:
 \begin{itemize}
-	\item MusicXML, an open format for representing scores [cite]
-	\item OpenSheetMusicDisplay, a library that renders MusicXML in the browser [cite]
-	\item WebAssembly, which lets the pitch detection, written in Rust, run in the browser at near-native speed
+	\item MusicXML, an open format for representing scores~\cite{musicxml}
+	\item OpenSheetMusicDisplay, a library that renders MusicXML in the browser~\cite{osmd}
+	\item WebAssembly, which lets the pitch detection, written in Rust, run in the browser at near-native speed~\cite{haas2017bringing}
 \end{itemize}
 
 Section~\ref{sec:why-webassembly} explains the choice of WebAssembly, and 
@@ -27,8 +25,6 @@ We wanted to identify useful features and the gaps our proposal could fill.
  The solutions we analysed are: Tomplay, Oktav and Newzik.
 
 \subsection{Tomplay}
-
-\todo[inline]{Review why citations are not appearing.}
 
 Tomplay~\cite{tomplay} is a mobile and desktop app that offers interactive 
 scores with professional accompaniments.
@@ -112,7 +108,7 @@ Its limitations are:
 
 Table~\ref{tab:existing-solutions} summarises the main characteristics of the solutions reviewed and our app.
 
-\todo[inline]{Fill in the table below}
+\todo[inline]{Increase vertical space between rows in table}
 
 \begin{table}[H]
 	\centering
@@ -131,5 +127,5 @@ Table~\ref{tab:existing-solutions} summarises the main characteristics of the so
 	\label{tab:existing-solutions}
 \end{table}
 
-AtrilMatic is the only free option that follows the musician in real time on their own scores, 
+AtrilMatic is the only free option to our knowledge that follows the musician in real time on their own scores, 
 with the audio processed locally in the browser.
