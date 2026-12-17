@@ -13,6 +13,39 @@
 This appendix describes how the components of Section~\ref{sec:system-design} interact with the functions and 
 endpoints involved.
 
+\section{Audio processing library}
+
+\todo[inline]{maybe we could add the links to files or functions in our repo}
+
+The library has three parts:
+\begin{itemize}
+	\item \texttt{lib.rs}, which exposes the \texttt{AudioProcessor} type to JavaScript 
+	through \texttt{wasm-bindgen}~\cite{wasmbindgen}. Its main methods are \texttt{add\_track\_json()} 
+	and \texttt{cursor\_location\_from\_mic\_input()}.
+	\item The pitch detector module (\texttt{pitch\_detector.rs}), which applies the window
+	and the FFT and detects the pitch of each block.
+	\item The note track module (\texttt{note\_track.rs}), which stores the score and returns
+	the predicted cursor position.
+\end{itemize}
+
+\section{PDF conversion with Audiforge}
+
+Audiforge runs as a separate Docker container. The web server forwards requests under \texttt{api/}
+to it. After the PDF is validated and loaded with \texttt{loadFile()}, the frontend calls 
+\texttt{convertPdfToMusicXML()}:
+\begin{enumerate}
+	\item \texttt{uploadPdf()} creates a conversion job (\texttt{/upload}) and receives its ID.
+	\item \texttt{waitForConversion()} polls \texttt{/status/\{id\}} until the job finishes.
+	\item \texttt{downloadMusicXML()} downloads the result (\texttt{/download/\{id\}}) as an MXL archive.
+	\item \texttt{extractMusicXmlFromMxl()} extracts the MusicXML with JSZip.
+\end{enumerate}
+
+The result is passed to \texttt{load\_score()}, which renders it and sends the notes to the backend.
+
+\section{Loading the score into the backend}
+
+\section{From microphone input to cursor position}
+
 \todo[inline]{write appendix}
 
 \capituloapendice{Evaluation questionnaire}{ap:cuestionario}
