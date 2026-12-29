@@ -42,6 +42,13 @@ to it. After the PDF is validated and loaded with \texttt{loadFile()}, the front
 
 The result is passed to \texttt{load\_score()}, which renders it and sends the notes to the backend.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.75\textheight,keepaspectratio]{Images/appendix-pdf-conversion.png}
+  \caption{Detailed PDF conversion flow with Audiforge.}
+  \label{fig:seq-pdf-conversion}
+\end{figure}
+
 \section{Loading the score into the backend}
 
 \texttt{initNotes()} sets the sample rate and the FFT size, builds the array of notes and sends it to 
@@ -51,6 +58,13 @@ the \texttt{/api/notes} endpoint. The backend validates the notes in \texttt{tra
 
 \todo[inline]{maybe add more details about the structs and data types used}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.65\textheight,keepaspectratio]{Images/appendix-loading-backend.png}
+  \caption{Detailed flow of loading the score into the backend and audio library.}
+  \label{fig:seq-loading-backend}
+\end{figure}
+
 \section{From microphone input to cursor position}
 
 The frontend captures the microphone with an \texttt{AudioWorklet}. It sends blocks of 2048 samples 
@@ -58,6 +72,13 @@ to the \texttt{/api/listened-audio} endpoint, which is about one block every 43\
 \texttt{tracking.js} validates the samples, and \texttt{cursor\_location\_from\_mic\_input()} returns
 the position in the score as an \texttt{Option<u32>}. The backend answers with that position as a 
 timestamp in milliseconds. Finally, \texttt{followTimestampMs()} moves the cursor in the frontend.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.65\textheight,keepaspectratio]{Images/appendix-cursor-position.png}
+  \caption{Detailed flow from microphone input to cursor position.}
+  \label{fig:seq-cursor-position}
+\end{figure}
 
 \capituloapendice{Evaluation questionnaire}{ap:cuestionario}
 

@@ -1,0 +1,23 @@
+%%{init: {"theme":"base", "themeVariables": {"background":"#ffffff", "primaryColor":"#ffffff", "primaryTextColor":"#000000", "primaryBorderColor":"#000000", "lineColor":"#000000", "secondaryColor":"#ffffff", "tertiaryColor":"#ffffff", "actorBkg":"#ffffff", "actorBorder":"#000000", "actorLineColor":"#000000", "actorTextColor":"#000000", "signalColor":"#000000", "signalTextColor":"#000000", "labelBoxBkgColor":"#ffffff", "labelBoxBorderColor":"#000000", "labelTextColor":"#000000", "loopLine":"#000000", "noteBkgColor":"#ffffff", "noteBorderColor":"#000000", "noteTextColor":"#000000", "activationBkgColor":"#ffffff", "activationBorderColor":"#000000", "fontFamily":"serif", "fontSize":"14px"}}}%%
+sequenceDiagram
+    autonumber
+    participant Frontend as Frontend (load_score)
+    participant FFT as fftService (frontend)
+    participant Server as Backend server
+    participant Tracking as tracking.js
+    participant WASM as AudioProcessor (lib.rs, WASM)
+    participant Track as note_track.rs
+
+    Frontend->>FFT: initNotes(score)
+    FFT->>FFT: Set sample rate and FFT size
+    FFT->>FFT: Build array of notes
+    FFT->>Server: POST /api/notes
+    Server->>Tracking: Validate note array
+    Tracking-->>Server: Validated notes
+
+    Frontend->>FFT: fftService.initialize()
+    FFT->>WASM: Create AudioProcessor
+    FFT->>WASM: add_track_json(notes JSON)
+    WASM->>Track: Parse JSON and store score notes
+    Track-->>WASM: Track ready
+    WASM-->>FFT: AudioProcessor ready

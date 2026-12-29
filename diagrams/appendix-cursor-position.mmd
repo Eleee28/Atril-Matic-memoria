@@ -1,0 +1,26 @@
+%%{init: {"theme":"base", "themeVariables": {"background":"#ffffff", "primaryColor":"#ffffff", "primaryTextColor":"#000000", "primaryBorderColor":"#000000", "lineColor":"#000000", "secondaryColor":"#ffffff", "tertiaryColor":"#ffffff", "actorBkg":"#ffffff", "actorBorder":"#000000", "actorLineColor":"#000000", "actorTextColor":"#000000", "signalColor":"#000000", "signalTextColor":"#000000", "labelBoxBkgColor":"#ffffff", "labelBoxBorderColor":"#000000", "labelTextColor":"#000000", "loopLine":"#000000", "noteBkgColor":"#ffffff", "noteBorderColor":"#000000", "noteTextColor":"#000000", "activationBkgColor":"#ffffff", "activationBorderColor":"#000000", "fontFamily":"serif", "fontSize":"14px"}}}%%
+sequenceDiagram
+    autonumber
+    participant Mic as Microphone
+    participant Worklet as AudioWorklet (frontend)
+    participant Server as Backend (/api/listened-audio)
+    participant Tracking as tracking.js
+    participant WASM as AudioProcessor (lib.rs)
+    participant Pitch as pitch_detector.rs
+    participant Track as note_track.rs
+
+    loop Every ~43 ms at 48 kHz (2048 samples)
+        Mic->>Worklet: Audio stream
+        Worklet->>Worklet: Collect 2048-sample block
+        Worklet->>Server: POST /api/listened-audio (samples)
+        Server->>Tracking: Validate samples
+        Tracking->>WASM: cursor_location_from_mic_input(samples)
+        WASM->>Pitch: Window and FFT -> detected pitch
+        Pitch-->>WASM: Pitch of current block
+        WASM->>Track: Match pitch against score
+        Track-->>WASM: Option<u32> (score position)
+        WASM-->>Tracking: Position in score
+        Tracking-->>Server: Position
+        Server-->>Worklet: Timestamp in milliseconds
+        Worklet->>Worklet: followTimestampMs() moves cursor
+    end

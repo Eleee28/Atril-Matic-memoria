@@ -1,0 +1,10 @@
+%%{init: {"theme":"base", "themeVariables": {"background":"#ffffff", "primaryColor":"#ffffff", "primaryTextColor":"#000000", "primaryBorderColor":"#000000", "lineColor":"#000000", "secondaryColor":"#ffffff", "tertiaryColor":"#ffffff", "actorBkg":"#ffffff", "actorBorder":"#000000", "actorTextColor":"#000000", "signalColor":"#000000", "signalTextColor":"#000000", "labelBoxBkgColor":"#ffffff", "labelBoxBorderColor":"#000000", "labelTextColor":"#000000", "fontFamily":"serif", "fontSize":"15px"}}}%%
+flowchart LR
+    Frontend["Frontend"]
+    Backend["Backend"]
+    Library["Audio processing library<br/>(Rust / WebAssembly)"]
+    Audiforge["Audiforge<br/>(PDF to MusicXML)"]
+
+    Frontend <--> Audiforge
+    Frontend <--> Backend
+    Backend <--> Library

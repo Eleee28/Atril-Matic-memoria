@@ -1,0 +1,31 @@
+%%{init: {"theme":"base", "themeVariables": {"background":"#ffffff", "primaryColor":"#ffffff", "primaryTextColor":"#000000", "primaryBorderColor":"#000000", "lineColor":"#000000", "secondaryColor":"#ffffff", "tertiaryColor":"#ffffff", "actorBkg":"#ffffff", "actorBorder":"#000000", "actorLineColor":"#000000", "actorTextColor":"#000000", "signalColor":"#000000", "signalTextColor":"#000000", "labelBoxBkgColor":"#ffffff", "labelBoxBorderColor":"#000000", "labelTextColor":"#000000", "loopLine":"#000000", "noteBkgColor":"#ffffff", "noteBorderColor":"#000000", "noteTextColor":"#000000", "activationBkgColor":"#ffffff", "activationBorderColor":"#000000", "fontFamily":"serif", "fontSize":"14px"}}}%%
+sequenceDiagram
+    autonumber
+    actor User
+    participant Frontend
+    participant WebServer as Web server (api/ proxy)
+    participant Audiforge as Audiforge (Docker)
+
+    User->>Frontend: Select PDF score
+    Frontend->>Frontend: loadFile() (validate and load PDF)
+    Frontend->>Frontend: convertPdfToMusicXML()
+
+    Frontend->>WebServer: uploadPdf() -> /upload
+    WebServer->>Audiforge: Forward /upload
+    Audiforge-->>WebServer: Conversion job created
+    WebServer-->>Frontend: Job ID
+
+    loop Until conversion finishes
+        Frontend->>WebServer: waitForConversion() -> /status/{id}
+        WebServer->>Audiforge: Forward /status/{id}
+        Audiforge-->>WebServer: Job status
+        WebServer-->>Frontend: Job status
+    end
+
+    Frontend->>WebServer: downloadMusicXML() -> /download/{id}
+    WebServer->>Audiforge: Forward /download/{id}
+    Audiforge-->>WebServer: MXL archive
+    WebServer-->>Frontend: MXL archive
+
+    Frontend->>Frontend: extractMusicXmlFromMxl() (JSZip)
+    Frontend->>Frontend: load_score() (render and init notes)

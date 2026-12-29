@@ -1,0 +1,15 @@
+%%{init: {"theme":"base", "themeVariables": {"background":"#ffffff", "primaryColor":"#ffffff", "primaryTextColor":"#000000", "primaryBorderColor":"#000000", "lineColor":"#000000", "secondaryColor":"#ffffff", "tertiaryColor":"#ffffff", "actorBkg":"#ffffff", "actorBorder":"#000000", "actorLineColor":"#000000", "actorTextColor":"#000000", "signalColor":"#000000", "signalTextColor":"#000000", "labelBoxBkgColor":"#ffffff", "labelBoxBorderColor":"#000000", "labelTextColor":"#000000", "loopLine":"#000000", "noteBkgColor":"#ffffff", "noteBorderColor":"#000000", "noteTextColor":"#000000", "activationBkgColor":"#ffffff", "activationBorderColor":"#000000", "fontFamily":"serif", "fontSize":"14px"}}}%%
+sequenceDiagram
+    actor Musician
+    participant Frontend
+    participant Backend
+    participant Library as Audio library
+
+    loop While the musician plays
+        Musician->>Frontend: Plays into the microphone
+        Frontend->>Backend: Send audio block
+        Backend->>Library: Detect note and update position
+        Library-->>Backend: Current position in score
+        Backend-->>Frontend: Position as timestamp
+        Frontend->>Frontend: Move cursor
+    end

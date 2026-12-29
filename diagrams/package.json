@@ -1,0 +1,10 @@
+{
+  "name": "atril-matic-diagrams",
+  "private": true,
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.17.1"
+  },
+  "scripts": {
+    "render": "for f in *.mmd; do mmdc -p puppeteer.json -b white -s 2 -i \"$f\" -o \"../Images/${f%.mmd}.png\" || exit 1; done"
+  }
+}

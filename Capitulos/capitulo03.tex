@@ -121,11 +121,9 @@ Scores are loaded each session and are not stored.
 
 \todo[inline]{Not stored for now, maybe in future there is a DB for this, remember to update}
 
-\todo[inline]{change image to white background}
-
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\textwidth]{Images/AtrilInfrastructureDiagram.png}
+  \includegraphics[width=0.9\textwidth]{Images/atril-infrastructure.png}
   \caption{AtrilMatic system infrastructure.}
   \label{fig:atril-infrastructure}
 \end{figure}
@@ -136,7 +134,7 @@ Scores are loaded each session and are not stored.
 
 % The frontend sets up an audio context and, at 100\,ms intervals, sends microphone data to the backend via the \texttt{/listened-audio} POST endpoint. \texttt{tracking.js} validates each byte, and the WASM library's \texttt{cursor\_location\_from\_mic\_input()} returns the cursor position as an \texttt{Option<u32>} position in the score. The backend returns a millisecond timestamp with a confidence interval. \texttt{followTimestampMs()} in the frontend moves the cursor position to match the returned values.
 
-\subsection{Database design -- we dont have DB (yet)!}
+\subsection{Database design -- we don't have DB (yet)!}
 
 \subsection{Components}
 
@@ -157,12 +155,26 @@ Scores are loaded each session and are not stored.
 
 \subsection{Main flows}
 
-\paragraph{Loading a score.} The user open a MusicXML file or a PDF. A PDF is first sent to Audiforge and converted 
-to MusicXML. The frontend renders the socre and sends its notes to the backend, which passes them to the note track.
+\paragraph{Loading a score.} The user opens a MusicXML file or a PDF. A PDF is first sent to Audiforge and converted
+to MusicXML. The frontend renders the score and sends its notes to the backend, which passes them to the note track.
 
-\paragraph{Following the musician.} While the user plays, the frontend captures short blocks of microphone audio and 
-sends them to the backend. The library detects the note in each block and updates the positions in the score. The 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{Images/flow-load-score.png}
+  \caption{Sequence diagram of the score loading flow.}
+  \label{fig:flow-load-score}
+\end{figure}
+
+\paragraph{Following the musician.} While the user plays, the frontend captures short blocks of microphone audio and
+sends them to the backend. The library detects the note in each block and updates the positions in the score. The
 backend returns that position as a timestamp, and the frontend moves the cursor.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth,height=0.5\textheight,keepaspectratio]{Images/flow-follow-musician.png}
+  \caption{Sequence diagram of the musician following flow.}
+  \label{fig:flow-follow-musician}
+\end{figure}
 
 Appendix~\ref{ap:implementation} describes both flows in detail, with the functions and endpoints involved.
 
